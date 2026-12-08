@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextPossesion | Stats that tell the story.</title>
+  <meta name="description" content="NextPossesion brings local basketball stats and game stories together.">
+  <style>
+    :root {
+      --navy: #111827;
+      --paper: #f5f5f2;
+      --blue: #2563eb;
+      --muted: #aeb7c6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--navy);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 22px max(6vw, 24px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; letter-spacing: -1px; font-size: 1.35rem; }
+    .brand span { color: #60a5fa; }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { color: #e5e7eb; text-decoration: none; font-size: .95rem; }
+    nav a:hover { color: #93c5fd; }
+    main { max-width: 1100px; margin: 0 auto; padding: 72px 24px; }
+    .eyebrow {
+      color: var(--blue); font-weight: 700; text-transform: uppercase;
+      letter-spacing: 2px; font-size: .78rem;
+    }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: .98; letter-spacing: -4px; margin: 18px 0; max-width: 800px; }
+    .lead { color: #4b5563; font-size: 1.2rem; line-height: 1.7; max-width: 620px; }
+    .actions { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+    .button {
+      display: inline-block; padding: 14px 20px; border-radius: 8px;
+      background: var(--blue); color: white; text-decoration: none; font-weight: 700;
+    }
+    .button.secondary { background: transparent; color: var(--navy); border: 1px solid #cbd5e1; }
+    .panel {
+      margin-top: 76px; background: white; border: 1px solid #e5e7eb;
+      border-radius: 16px; padding: 28px; display: grid;
+      grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center;
+    }
+    .panel h2 { font-size: 1.7rem; margin: 8px 0 12px; }
+    .panel p { color: #596273; line-height: 1.65; margin: 0; }
+    .stat {
+      background: var(--navy); color: white; border-radius: 12px;
+      padding: 24px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .stat strong { font-size: 2.2rem; }
+    .stat small { color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
+    footer { padding: 26px 24px; text-align: center; color: #6b7280; font-size: .9rem; }
+    @media (max-width: 680px) {
+      header { align-items: flex-start; flex-direction: column; }
+      .panel { grid-template-columns: 1fr; margin-top: 52px; }
+      h1 { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">NEXT<span>POSSESION</span></div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#basketball">Basketball</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="eyebrow">The game, beyond the scoreboard</div>
+    <h1>Stats that tell the story.</h1>
+    <p class="lead">
+      A closer look at the players, performances, and moments that make every game matter.
+      NextPossesion is starting with local high school basketball and growing one game at a time.
+    </p>
+    <div class="actions">
+      <a class="button" href="#basketball">Explore Basketball</a>
+      <a class="button secondary" href="#about">Our Story</a>
+    </div>
+
+    <section class="panel" id="basketball">
+      <div>
+        <div class="eyebrow">Coming up first</div>
+        <h2>High school basketball</h2>
+        <p>
+          Boys and girls basketball, brought together in one place.
+          Game results and player statistics will appear here as they are added.
+        </p>
+      </div>
+      <div class="stat">
+        <small>NextPossesion</small>
+        <strong>Every play has a story.</strong>
+        <small>Basketball • Local coverage</small>
+      </div>
+    </section>
+
+    <section class="panel" id="about">
+      <div>
+        <div class="eyebrow">About us</div>
+        <h2>Built around the details.</h2>
+        <p>
+          We're creating a simple, useful home for local sports statistics.
+          The goal is to celebrate great performances and make the numbers easier to follow.
+        </p>
+      </div>
+      <div>
+        <p><strong>Our focus:</strong><br>Clear stats. Thoughtful coverage. Respect for the game and the people who play it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 NextPossesion. Stats that tell the story.</footer>
+</body>
+</html>
