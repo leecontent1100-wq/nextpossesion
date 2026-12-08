@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basketball | NextPossesion</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f5f5f2;
+      color: #111827;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand span { color: #60a5fa; }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+
+    .container {
+      width: 84%;
+      max-width: 1100px;
+      margin: 45px auto;
+    }
+
+    .intro { margin-bottom: 35px; }
+
+    .eyebrow {
+      color: #2563eb;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+
+    h1 { font-size: 42px; margin: 10px 0; }
+
+    .intro p { color: #64748b; line-height: 1.6; }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 25px 0;
+    }
+
+    .filters button {
+      border: 1px solid #d1d5db;
+      background: white;
+      padding: 11px 20px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .filters button.active {
+      background: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+
+    .section-title {
+      font-size: 23px;
+      margin: 35px 0 15px;
+    }
+
+    .game-card, .empty-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 15px;
+    }
+
+    .empty-card {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    .game-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .score {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .tag {
+      color: #2563eb;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .container { width: 90%; }
+      h1 { font-size: 34px; }
+      header { padding: 20px 5%; }
+      nav a { margin-left: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">NEXT<span>POSSESION</span></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="basketball.html">Basketball</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="eyebrow">NextPossesion Sports</div>
+      <h1>Basketball</h1>
+      <p>Every game has a story. Here's where we tell it.</p>
+    </section>
+
+    <div class="filters">
+      <button class="active" onclick="filterGames('all', this)">All Games</button>
+      <button onclick="filterGames('boys', this)">Boys</button>
+      <button onclick="filterGames('girls', this)">Girls</button>
+    </div>
+
+    <h2 class="section-title">Latest Game Results</h2>
+    <div id="games">
+      <div class="empty-card">
+        <strong>Our first game report is coming soon.</strong><br>
+        Check back here for final scores, player stats, and standout performances.
+      </div>
+    </div>
+
+    <h2 class="section-title">Top Performers</h2>
+    <div class="empty-card">
+      Player leaders and standout performances will appear here as game statistics are published.
+    </div>
+  </main>
+
+  <footer>
+    © 2026 NextPossesion · Stats that tell the story.
+  </footer>
+
+  <script>
+    function filterGames(category, button) {
+      document.querySelectorAll('.filters button').forEach(function(item) {
+        item.classList.remove('active');
+      });
+      button.classList.add('active');
+
+      document.getElementById('games').innerHTML =
+        '<div class="empty-card">No ' +
+        (category === 'all' ? '' : category + ' ') +
+        'game reports published yet. Check back soon!</div>';
+    }
+  </script>
+
+</body>
+</html>
