@@ -1,194 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Basketball | NextPossesion</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basketball | NextPossesion</title>
 
-    body {
-      margin: 0;
-      background: #f5f5f2;
-      color: #111827;
-      font-family: Arial, sans-serif;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    header {
-      background: #111827;
-      color: white;
-      padding: 24px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
+body {
+  margin: 0;
+  background: #f5f5f2;
+  color: #111827;
+  font-family: Arial, sans-serif;
+}
 
-    .brand {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
+header {
+  background: #111827;
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
 
-    .brand span { color: #60a5fa; }
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 22px;
-      font-size: 14px;
-    }
+.logo span {
+  color: #60a5fa;
+}
 
-    .container {
-      width: 84%;
-      max-width: 1100px;
-      margin: 45px auto;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
 
-    .intro { margin-bottom: 35px; }
+nav a:hover {
+  color: #60a5fa;
+}
 
-    .eyebrow {
-      color: #2563eb;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 12px;
-    }
+.hero {
+  background: #1f2937;
+  color: white;
+  padding: 65px 8%;
+}
 
-    h1 { font-size: 42px; margin: 10px 0; }
+.hero p {
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
 
-    .intro p { color: #64748b; line-height: 1.6; }
+.hero h1 {
+  font-size: 44px;
+  margin: 10px 0;
+}
 
-    .filters {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 25px 0;
-    }
+.hero .subtitle {
+  color: #d1d5db;
+  font-size: 17px;
+}
 
-    .filters button {
-      border: 1px solid #d1d5db;
-      background: white;
-      padding: 11px 20px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-weight: bold;
-    }
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 20px;
+}
 
-    .filters button.active {
-      background: #2563eb;
-      color: white;
-      border-color: #2563eb;
-    }
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
 
-    .section-title {
-      font-size: 23px;
-      margin: 35px 0 15px;
-    }
+.filters button {
+  border: 1px solid #d1d5db;
+  background: white;
+  padding: 11px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
 
-    .game-card, .empty-card {
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 25px;
-      margin-bottom: 15px;
-    }
+.filters button.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
 
-    .empty-card {
-      color: #64748b;
-      line-height: 1.6;
-    }
+section {
+  margin-bottom: 45px;
+}
 
-    .game-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
+h2 {
+  font-size: 23px;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 12px;
+}
 
-    .score {
-      font-size: 24px;
-      font-weight: bold;
-    }
+.panel {
+  background: white;
+  padding: 28px;
+  border-radius: 9px;
+  border: 1px solid #e5e7eb;
+  text-align: center;
+  color: #6b7280;
+}
 
-    .tag {
-      color: #2563eb;
-      font-size: 12px;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
+footer {
+  background: #111827;
+  color: #9ca3af;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
 
-    footer {
-      text-align: center;
-      padding: 35px;
-      color: #64748b;
-      font-size: 13px;
-    }
+@media (max-width: 600px) {
+  header {
+    padding: 20px;
+  }
 
-    @media (max-width: 600px) {
-      .container { width: 90%; }
-      h1 { font-size: 34px; }
-      header { padding: 20px 5%; }
-      nav a { margin-left: 10px; }
-    }
-  </style>
+  nav a {
+    margin-left: 0;
+    margin-right: 15px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <div class="brand">NEXT<span>POSSESION</span></div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="basketball.html">Basketball</a>
-      <a href="index.html#about">About</a>
-    </nav>
-  </header>
+<header>
+  <div class="logo">NEXT<span>POSSESION</span></div>
 
-  <main class="container">
-    <section class="intro">
-      <div class="eyebrow">NextPossesion Sports</div>
-      <h1>Basketball</h1>
-      <p>Every game has a story. Here's where we tell it.</p>
-    </section>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="basketball.html">Basketball</a>
+    <a href="index.html#about">About</a>
+  </nav>
+</header>
 
-    <div class="filters">
-      <button class="active" onclick="filterGames('all', this)">All Games</button>
-      <button onclick="filterGames('boys', this)">Boys</button>
-      <button onclick="filterGames('girls', this)">Girls</button>
+<div class="hero">
+  <p>NEXTPOSSESION SPORTS</p>
+  <h1>Basketball</h1>
+  <div class="subtitle">
+    Every game. Every performance. Every possession.
+  </div>
+</div>
+
+<main>
+
+  <div class="filters">
+    <button class="active" onclick="filterGames('all', this)">All Games</button>
+    <button onclick="filterGames('boys', this)">Boys</button>
+    <button onclick="filterGames('girls', this)">Girls</button>
+  </div>
+
+  <section>
+    <h2>Latest Game Results</h2>
+    <div class="panel">
+      <p id="results-message">
+        Game results are coming soon.
+      </p>
     </div>
+  </section>
 
-    <h2 class="section-title">Latest Game Results</h2>
-    <div id="games">
-      <div class="empty-card">
-        <strong>Our first game report is coming soon.</strong><br>
-        Check back here for final scores, player stats, and standout performances.
-      </div>
+  <section>
+    <h2>Top Performers</h2>
+    <div class="panel">
+      <p>Player statistics and standout performances coming soon.</p>
     </div>
+  </section>
 
-    <h2 class="section-title">Top Performers</h2>
-    <div class="empty-card">
-      Player leaders and standout performances will appear here as game statistics are published.
+  <section>
+    <h2>Upcoming Games</h2>
+    <div class="panel">
+      <p>Upcoming schedules will appear here.</p>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    © 2026 NextPossesion · Stats that tell the story.
-  </footer>
+</main>
 
-  <script>
-    function filterGames(category, button) {
-      document.querySelectorAll('.filters button').forEach(function(item) {
-        item.classList.remove('active');
-      });
-      button.classList.add('active');
+<footer>
+  NEXT<span style="color:#60a5fa">POSSESION</span> |
+  Stats that tell the story.
+</footer>
 
-      document.getElementById('games').innerHTML =
-        '<div class="empty-card">No ' +
-        (category === 'all' ? '' : category + ' ') +
-        'game reports published yet. Check back soon!</div>';
-    }
-  </script>
+<script>
+function filterGames(type, button) {
+  document.querySelectorAll(".filters button").forEach(function(btn) {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  const message = document.getElementById("results-message");
+
+  if (type === "boys") {
+    message.textContent = "Boys basketball results are coming soon.";
+  } else if (type === "girls") {
+    message.textContent = "Girls basketball results are coming soon.";
+  } else {
+    message.textContent = "Game results are coming soon.";
+  }
+}
+</script>
 
 </body>
 </html>
