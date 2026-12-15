@@ -129,7 +129,7 @@
       });
 
       if (error) {
-        message.textContent = "Login failed. Check your email and password.";
+        message.textContent = "Login failed: " + error.message;;
       } else {
         await verifyAdmin();
       }
