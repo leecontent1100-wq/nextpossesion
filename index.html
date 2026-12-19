@@ -432,9 +432,16 @@ function formatDate(dateString) {
   });
 }
 
+
 function makeReportCard(report, includeRecap) {
   const card = document.createElement("article");
   card.className = "report";
+
+  const link = document.createElement("a");
+  link.href = "game-report.html?id=" + encodeURIComponent(report.id);
+  link.style.color = "inherit";
+  link.style.textDecoration = "none";
+  link.style.display = "block";
 
   const meta = document.createElement("div");
   meta.className = "report-meta";
@@ -452,7 +459,9 @@ function makeReportCard(report, includeRecap) {
     report.home_team + " " + report.home_score +
     " – " + report.away_score + " " + report.away_team;
 
-  card.append(meta, title, score);
+  link.append(meta, title, score);
+
+  card.append(link);
 
   if (includeRecap && report.recap) {
     const recap = document.createElement("p");
@@ -462,6 +471,7 @@ function makeReportCard(report, includeRecap) {
 
   return card;
 }
+
 
 function formatStats(stats) {
   if (!stats || typeof stats !== "object") return [];
