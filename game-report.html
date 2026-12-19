@@ -1,313 +1,383 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Game Report | NextPossesion</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Report | NextPossesion</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+:root {
+  --navy: #111827;
+  --paper: #f5f5f2;
+  --blue: #2563eb;
+  --muted: #687386;
+  --line: #e2e6ec;
+  --white: #ffffff;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f6fa;
-      color: #172033;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    header {
-      background: #101b32;
-      color: white;
-      padding: 22px 7%;
-    }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--navy);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
 
-    header a {
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 22px;
-    }
+header {
+  background: var(--navy);
+  color: white;
+  padding: 20px;
+}
 
-    main {
-      width: 90%;
-      max-width: 850px;
-      margin: 40px auto;
-    }
+.header-inner {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
 
-    .back-link {
-      display: inline-block;
-      margin-bottom: 24px;
-      color: #2864c5;
-      text-decoration: none;
-      font-weight: bold;
-    }
+.logo {
+  color: white;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: 1px;
+}
 
-    .report-card {
-      background: white;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
 
-    .meta {
-      color: #64748b;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
+main {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
 
-    h1 {
-      margin: 0 0 25px;
-      font-size: 30px;
-    }
+.back-link {
+  display: inline-block;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
 
-    .scoreboard {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 24px;
-      background: #f1f5fb;
-      border-radius: 10px;
-      text-align: center;
-    }
+.report-meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
 
-    .team {
-      flex: 1;
-      font-weight: bold;
-      font-size: 18px;
-    }
+h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.15;
+  margin: 0 0 25px;
+}
 
-    .score {
-      font-size: 30px;
-      font-weight: bold;
-      white-space: nowrap;
-    }
+.score-panel {
+  background: var(--navy);
+  color: white;
+  border-radius: 12px;
+  padding: 28px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 15px;
+  text-align: center;
+  margin-bottom: 35px;
+}
 
-    h2 {
-      margin-top: 32px;
-      font-size: 21px;
-    }
+.team-name {
+  font-size: 17px;
+  font-weight: bold;
+}
 
-    .recap {
-      line-height: 1.7;
-      white-space: pre-wrap;
-      color: #354156;
-    }
+.score {
+  font-size: 34px;
+  font-weight: 800;
+  white-space: nowrap;
+}
 
-    .performer {
-      padding: 18px;
-      margin-top: 12px;
-      background: #f7f9fc;
-      border-radius: 9px;
-    }
+section {
+  margin-top: 35px;
+}
 
-    .performer-name {
-      font-weight: bold;
-      margin-bottom: 5px;
-    }
+h2 {
+  font-size: 23px;
+  margin-bottom: 14px;
+}
 
-    .performer-team {
-      color: #64748b;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
+.recap {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px;
+  white-space: pre-wrap;
+}
 
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+.performer {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
 
-    .stat {
-      background: #e5edfa;
-      color: #234d8e;
-      padding: 7px 10px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: bold;
-    }
+.performer h3 {
+  margin: 0 0 3px;
+  font-size: 18px;
+}
 
-    #message {
-      padding: 20px;
-      background: white;
-      border-radius: 10px;
-      line-height: 1.6;
-    }
+.performer-team {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
 
-    @media (max-width: 520px) {
-      .report-card {
-        padding: 20px;
-      }
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
 
-      .scoreboard {
-        padding: 16px 10px;
-      }
+.stat {
+  background: #eef2ff;
+  color: var(--navy);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: bold;
+}
 
-      .team {
-        font-size: 15px;
-      }
+.message {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  color: var(--muted);
+}
 
-      .score {
-        font-size: 24px;
-      }
-    }
-  </style>
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 550px) {
+  .header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav a {
+    margin-left: 0;
+    margin-right: 14px;
+  }
+
+  .score-panel {
+    gap: 8px;
+    padding: 22px 10px;
+  }
+
+  .team-name {
+    font-size: 14px;
+  }
+
+  .score {
+    font-size: 27px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <a href="index.html">NEXTPOSSESION</a>
-  </header>
 
-  <main>
-    <a class="back-link" href="index.html">← Back to Home</a>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="index.html">NEXTPOSSESION</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="basketball.html">Basketball</a>
+    </nav>
+  </div>
+</header>
 
-    <div id="message">Loading game report...</div>
+<main>
+  <a class="back-link" href="index.html">← Back to homepage</a>
 
-    <article id="report" class="report-card" hidden>
-      <div id="meta" class="meta"></div>
-      <h1 id="headline"></h1>
+  <div id="report-content">
+    <div class="message">Loading game report...</div>
+  </div>
+</main>
 
-      <div class="scoreboard">
-        <div id="home-team" class="team"></div>
-        <div id="score" class="score"></div>
-        <div id="away-team" class="team"></div>
-      </div>
+<footer>
+  NextPossesion — Stats that tell the story.
+</footer>
 
-      <section>
-        <h2>Game Recap</h2>
-        <p id="recap" class="recap"></p>
-      </section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 
-      <section>
-        <h2>Top Performers</h2>
-        <div id="performers"></div>
-      </section>
-    </article>
-  </main>
+<script>
+async function loadGameReport() {
+  const content = document.getElementById("report-content");
+  const reportId = new URLSearchParams(window.location.search).get("id");
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
+  if (!reportId) {
+    content.textContent = "No game report was specified.";
+    return;
+  }
 
-  <script>
-    const message = document.getElementById("message");
-    const reportElement = document.getElementById("report");
+  const { data: report, error } = await supabaseClient
+    .from("game_reports")
+    .select("id, sport, category, game_date, home_team, away_team, home_score, away_score, headline, recap")
+    .eq("id", reportId)
+    .eq("status", "published")
+    .maybeSingle();
 
-    function showMessage(text) {
-      message.textContent = text;
-      message.hidden = false;
-      reportElement.hidden = true;
+  if (error) {
+    content.textContent = "We couldn't load this game report. Please try again later.";
+    console.error(error);
+    return;
+  }
+
+  if (!report) {
+    content.textContent = "This game report could not be found or has not been published.";
+    return;
+  }
+
+  document.title = report.headline + " | NextPossesion";
+
+  const meta = document.createElement("div");
+  meta.className = "report-meta";
+
+  const date = new Date(report.game_date + "T12:00:00");
+  const dateText = date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  });
+
+  meta.textContent = [report.sport, report.category, dateText]
+    .filter(Boolean)
+    .join(" • ");
+
+  const headline = document.createElement("h1");
+  headline.textContent = report.headline;
+
+  const scorePanel = document.createElement("div");
+  scorePanel.className = "score-panel";
+
+  const homeTeam = document.createElement("div");
+  homeTeam.className = "team-name";
+  homeTeam.textContent = report.home_team;
+
+  const score = document.createElement("div");
+  score.className = "score";
+  score.textContent = report.home_score + " - " + report.away_score;
+
+  const awayTeam = document.createElement("div");
+  awayTeam.className = "team-name";
+  awayTeam.textContent = report.away_team;
+
+  scorePanel.append(homeTeam, score, awayTeam);
+
+  const recapSection = document.createElement("section");
+  const recapHeading = document.createElement("h2");
+  recapHeading.textContent = "Game Recap";
+
+  const recap = document.createElement("div");
+  recap.className = "recap";
+  recap.textContent = report.recap || "No recap has been added yet.";
+
+  recapSection.append(recapHeading, recap);
+
+  const performersSection = document.createElement("section");
+  const performersHeading = document.createElement("h2");
+  performersHeading.textContent = "Top Performers";
+
+  const performersList = document.createElement("div");
+  performersList.className = "message";
+  performersList.textContent = "Loading performers...";
+
+  performersSection.append(performersHeading, performersList);
+
+  content.replaceChildren(
+    meta,
+    headline,
+    scorePanel,
+    recapSection,
+    performersSection
+  );
+
+  const { data: performers, error: performerError } = await supabaseClient
+    .from("game_report_performers")
+    .select("player_name, team_name, stats")
+    .eq("game_report_id", reportId);
+
+  if (performerError) {
+    performersList.textContent = "We couldn't load the top performers.";
+    console.error(performerError);
+    return;
+  }
+
+  performersList.className = "";
+
+  if (!performers || performers.length === 0) {
+    performersList.className = "message";
+    performersList.textContent = "No top performers have been added to this report.";
+    return;
+  }
+
+  performersList.replaceChildren();
+
+  performers.forEach((performer) => {
+    const card = document.createElement("div");
+    card.className = "performer";
+
+    const name = document.createElement("h3");
+    name.textContent = performer.player_name;
+
+    const team = document.createElement("div");
+    team.className = "performer-team";
+    team.textContent = performer.team_name;
+
+    const stats = document.createElement("div");
+    stats.className = "stats";
+
+    const statData = performer.stats || {};
+    const statEntries = Object.entries(statData);
+
+    if (statEntries.length === 0) {
+      const noStats = document.createElement("span");
+      noStats.className = "stat";
+      noStats.textContent = "No statistics entered";
+      stats.appendChild(noStats);
+    } else {
+      statEntries.forEach(([key, value]) => {
+        const stat = document.createElement("span");
+        stat.className = "stat";
+        stat.textContent = key.toUpperCase() + ": " + value;
+        stats.appendChild(stat);
+      });
     }
 
-    function addStat(container, label, value) {
-      const stat = document.createElement("span");
-      stat.className = "stat";
-      stat.textContent = label + ": " + value;
-      container.appendChild(stat);
-    }
+    card.append(name, team, stats);
+    performersList.appendChild(card);
+  });
+}
 
-    async function loadGameReport() {
-      const reportId = new URLSearchParams(
-        window.location.search
-      ).get("id");
+loadGameReport();
+</script>
 
-      if (!reportId) {
-        showMessage("No game report was selected.");
-        return;
-      }
-
-      const { data: report, error } = await supabaseClient
-        .from("game_reports")
-        .select("id, sport, category, game_date, home_team, away_team, home_score, away_score, headline, recap")
-        .eq("id", reportId)
-        .eq("status", "published")
-        .maybeSingle();
-
-      if (error) {
-        showMessage("We couldn't load this game report. Please try again.");
-        console.error(error);
-        return;
-      }
-
-      if (!report) {
-        showMessage("This game report could not be found or has not been published.");
-        return;
-      }
-
-      const { data: performers, error: performerError } =
-        await supabaseClient
-          .from("game_report_performers")
-          .select("player_name, team_name, stats")
-          .eq("game_report_id", reportId);
-
-      if (performerError) {
-        showMessage("The game report loaded, but its performer statistics could not be loaded.");
-        console.error(performerError);
-        return;
-      }
-
-      const date = new Date(report.game_date + "T12:00:00")
-        .toLocaleDateString("en-US", {
-          month: "long",
-          day: "numeric",
-          year: "numeric"
-        });
-
-      const details = [report.sport, report.category, date]
-        .filter(Boolean)
-        .join(" • ");
-
-      document.getElementById("meta").textContent = details;
-      document.getElementById("headline").textContent = report.headline;
-      document.getElementById("home-team").textContent = report.home_team;
-      document.getElementById("away-team").textContent = report.away_team;
-      document.getElementById("score").textContent =
-        report.home_score + " - " + report.away_score;
-      document.getElementById("recap").textContent =
-        report.recap || "No recap has been added yet.";
-
-      const performersContainer = document.getElementById("performers");
-      performersContainer.replaceChildren();
-
-      if (!performers || performers.length === 0) {
-        const emptyMessage = document.createElement("p");
-        emptyMessage.textContent = "No top performers have been added yet.";
-        performersContainer.appendChild(emptyMessage);
-      } else {
-        performers.forEach(player => {
-          const card = document.createElement("div");
-          card.className = "performer";
-
-          const name = document.createElement("div");
-          name.className = "performer-name";
-          name.textContent = player.player_name;
-
-          const team = document.createElement("div");
-          team.className = "performer-team";
-          team.textContent = player.team_name;
-
-          const stats = document.createElement("div");
-          stats.className = "stats";
-
-          Object.entries(player.stats || {}).forEach(([key, value]) => {
-            if (value !== null && value !== undefined && value !== "") {
-              addStat(stats, key, value);
-            }
-          });
-
-          card.append(name, team, stats);
-          performersContainer.appendChild(card);
-        });
-      }
-
-      message.hidden = true;
-      reportElement.hidden = false;
-    }
-
-    loadGameReport();
-  </script>
 </body>
 </html>
