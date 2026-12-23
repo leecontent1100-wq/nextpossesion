@@ -265,6 +265,17 @@
         </div>
 
       </form>
+       </section>
+
+    <section class="section">
+      <h2>Draft Management</h2>
+      <p class="help">Review your saved game reports and publish them when they're ready.</p>
+
+      <button type="button" id="load-drafts" class="secondary">
+        Load Saved Drafts
+      </button>
+
+      <div id="draft-list"></div>
     </section>
 
     <button id="logout-button" class="secondary">Log Out</button>
@@ -599,6 +610,74 @@
       buttons.forEach(button => button.disabled = false);
     }
   });
+  // Load saved drafts from Supabase.
+  document.getElementById("load-drafts")
+    .addEventListener("click", loadDrafts);
+
+  async function loadDrafts() {
+    const draftList = document.getElementById("draft-list");
+
+    draftList.textContent = "Loading drafts...";
+
+    const { data: drafts, error } = await supabaseClient
+      .from("game_reports")
+      .select("*")
+      .eq("status", "draft")
+      .order("game_date", { ascending: false });
+
+    if (error) {
+      draftList.textContent = "Could not load drafts: " + error.message;
+      return;
+    }
+
+    draftList.innerHTML = "";
+
+    if (!drafts || drafts.length === 0) {
+      draftList.textContent = "You don't have any saved drafts yet.";
+      return;
+    }
+
+    drafts.forEach(draft => {
+      const item = document.createElement("div");
+      item.className = "performer";
+
+      const heading = document.createElement("h3");
+      heading.textContent = draft.headline;
+
+      const details = document.createElement("p");
+      details.textContent =
+        draft.home_team + " " + draft.home_score +
+        " – " + draft.away_score + " " + draft.away_team;
+
+      const date = document.createElement("p");
+      date.textContent = draft.game_date;
+
+      const publishButton = document.createElement("button");
+      publishButton.textContent = "Publish Report";
+      publishButton.className = "publish";
+
+      publishButton.addEventListener("click", async function() {
+        publishButton.disabled = true;
+
+        const { error } = await supabaseClient
+          .from("game_reports")
+          .update({ status: "published" })
+          .eq("id", draft.id);
+
+        if (error) {
+          message.textContent = "Could not publish: " + error.message;
+          publishButton.disabled = false;
+          return;
+        }
+
+        message.textContent = "Report published successfully!";
+        loadDrafts();
+      });
+
+      item.append(heading, details, date, publishButton);
+      draftList.appendChild(item);
+    });
+  }
 </script>
 
 </body>
