@@ -302,6 +302,16 @@
   const performersList = document.getElementById("performers-list");
   const sportSelect = document.getElementById("sport");
   let editingDraftId = null;
+  function stopEditing() {
+  editingDraftId = null;
+  reportForm.reset();
+  performersList.innerHTML = "";
+  addPerformer();
+  document.getElementById("cancel-edit").hidden = true;
+  message.textContent = "Editing cancelled. You can create a new report.";
+}
+
+document.getElementById("cancel-edit").addEventListener("click", stopEditing);
 
   async function verifyAdmin() {
     const { data: { user }, error } =
