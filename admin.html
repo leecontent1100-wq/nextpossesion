@@ -584,16 +584,54 @@ document.getElementById("cancel-edit").addEventListener("click", stopEditing);
           };
         });
 
-      const { data: savedReport, error: reportError } =
-        await supabaseClient
-          .from("game_reports")
-          .insert(report)
-          .select("id")
-          .single();
+     let savedReportId = editingDraftId;
 
-      if (reportError) {
-        throw reportError;
-      }
+if (editingDraftId) {
+  const { error: reportError } = await supabaseClient
+    .from("game_reports")
+    .update(report)
+    .eq("id", editingDraftId);
+
+  if (reportError) {
+    throw reportError;
+  }
+
+  const { error: deleteError } = await supabaseClient
+    .from("game_report_performers")
+    .delete()
+    .eq("game_report_id", editingDraftId);
+
+  if (deleteError) {
+    throw deleteError;
+  }
+} else {
+  const { data: savedReport, error: reportError } = await supabaseClient
+    .from("game_reports")
+    .insert(report)
+    .select("id")
+    .single();
+
+  if (reportError) {
+    throw reportError;
+  }
+
+  savedReportId = savedReport.id;
+}
+
+if (performers.length > 0) {
+  const performerRecords = performers.map(performer => ({
+    game_report_id: savedReportId,
+    ...performer
+  }));
+
+  const { error: performerError } = await supabaseClient
+    .from("game_report_performers")
+    .insert(performerRecords);
+
+  if (performerError) {
+    throw performerError;
+  }
+}
 
       if (performers.length > 0) {
         const performerRecords = performers.map(performer => ({
