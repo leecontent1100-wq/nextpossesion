@@ -304,6 +304,8 @@
   let editingDraftId = null;
   function stopEditing() {
   editingDraftId = null;
+  editingDraftId = null;
+document.getElementById("cancel-edit").hidden = true;  
   reportForm.reset();
   performersList.innerHTML = "";
   addPerformer();
