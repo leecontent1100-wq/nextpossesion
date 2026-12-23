@@ -758,6 +758,35 @@ editButton.addEventListener("click", async function() {
     entry.querySelector(".stat-blks").value = stats.blks ?? 0;
     entry.querySelector(".stat-to").value = stats.to ?? 0;
   });
+  const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete Draft";
+deleteButton.className = "secondary";
+
+deleteButton.addEventListener("click", async function() {
+  const confirmed = confirm("Are you sure you want to permanently delete this draft?");
+
+  if (!confirmed) return;
+
+  deleteButton.disabled = true;
+
+  const { error } = await supabaseClient
+    .from("game_reports")
+    .delete()
+    .eq("id", draft.id);
+
+  if (error) {
+    message.textContent = "Could not delete draft: " + error.message;
+    deleteButton.disabled = false;
+    return;
+  }
+
+  if (editingDraftId === draft.id) {
+    stopEditing();
+  }
+
+  message.textContent = "Draft deleted successfully!";
+  await loadDrafts();
+});
 
   if (performers.length === 0) {
     addPerformer();
@@ -789,7 +818,7 @@ editButton.addEventListener("click", async function() {
         loadDrafts();
       });
 
-      item.append(heading, details, editButton, date, publishButton);
+      item.append(heading, details, date, editButton, deleteButton, publishButton);
       draftList.appendChild(item);
     });
   }
