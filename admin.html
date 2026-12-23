@@ -301,6 +301,7 @@
   const reportForm = document.getElementById("report-form");
   const performersList = document.getElementById("performers-list");
   const sportSelect = document.getElementById("sport");
+  let editingDraftId = null;
 
   async function verifyAdmin() {
     const { data: { user }, error } =
