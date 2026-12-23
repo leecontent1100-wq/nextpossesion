@@ -671,6 +671,62 @@ document.getElementById("cancel-edit").addEventListener("click", stopEditing);
       const date = document.createElement("p");
       date.textContent = draft.game_date;
 
+    const editButton = document.createElement("button");
+editButton.textContent = "Edit Draft";
+editButton.className = "secondary";
+
+editButton.addEventListener("click", async function() {
+  const { data: performers, error } = await supabaseClient
+    .from("game_report_performers")
+    .select("*")
+    .eq("game_report_id", draft.id);
+
+  if (error) {
+    message.textContent = "Could not load performers: " + error.message;
+    return;
+  }
+
+  editingDraftId = draft.id;
+
+  sportSelect.value = draft.sport;
+  document.getElementById("category").value = draft.category || "";
+  document.getElementById("game-date").value = draft.game_date;
+  document.getElementById("home-team").value = draft.home_team;
+  document.getElementById("away-team").value = draft.away_team;
+  document.getElementById("home-score").value = draft.home_score;
+  document.getElementById("away-score").value = draft.away_score;
+  document.getElementById("headline").value = draft.headline;
+  document.getElementById("recap").value = draft.recap || "";
+
+  updateStatFields();
+
+  performersList.innerHTML = "";
+
+  performers.forEach(performer => {
+    addPerformer();
+
+    const entry = performersList.lastElementChild;
+    const stats = performer.stats || {};
+
+    entry.querySelector(".player-name").value = performer.player_name;
+    entry.querySelector(".player-team").value = performer.team_name;
+
+    entry.querySelector(".stat-pts").value = stats.pts ?? 0;
+    entry.querySelector(".stat-rebs").value = stats.rebs ?? 0;
+    entry.querySelector(".stat-asts").value = stats.asts ?? 0;
+    entry.querySelector(".stat-stl").value = stats.stl ?? 0;
+    entry.querySelector(".stat-blks").value = stats.blks ?? 0;
+    entry.querySelector(".stat-to").value = stats.to ?? 0;
+  });
+
+  if (performers.length === 0) {
+    addPerformer();
+  }
+
+  document.getElementById("cancel-edit").hidden = false;
+  message.textContent = "Editing draft: " + draft.headline;
+  reportForm.scrollIntoView({ behavior: "smooth", block: "start" });
+});
       const publishButton = document.createElement("button");
       publishButton.textContent = "Publish Report";
       publishButton.className = "publish";
