@@ -446,27 +446,27 @@ document.getElementById("cancel-edit").addEventListener("click", stopEditing);
         <div class="stats-grid">
           <div>
             <label>PTS</label>
-            <input type="number" class="stat-pts" min="0" value="0">
+            <input type="text" class="stat-pts" value="0">
           </div>
           <div>
             <label>REBS</label>
-            <input type="number" class="stat-rebs" min="0" value="0">
+            <input type="text" class="stat-pts" value="0">
           </div>
           <div>
             <label>ASTS</label>
-            <input type="number" class="stat-asts" min="0" value="0">
+            <input type="text" class="stat-pts" value="0">
           </div>
           <div>
             <label>STL</label>
-            <input type="number" class="stat-stl" min="0" value="0">
+            <input type="text" class="stat-pts" value="0">
           </div>
           <div>
             <label>BLKS</label>
-            <input type="number" class="stat-blks" min="0" value="0">
+            <input type="text" class="stat-pts" value="0">
           </div>
           <div>
             <label>TO</label>
-            <input type="number" class="stat-to" min="0" value="0">
+            <input type="text" class="stat-pts" value="0">
           </div>
         </div>
       </div>
@@ -492,18 +492,20 @@ document.getElementById("cancel-edit").addEventListener("click", stopEditing);
   addPerformer();
 
   function readStat(performer, selector) {
-    const value = performer.querySelector(selector).value;
+  const value = performer.querySelector(selector).value.trim().toUpperCase();
 
-    if (value === "") return 0;
+  if (value === "") return 0;
 
-    const number = Number(value);
+  if (value === "X") return "X";
 
-    if (!Number.isInteger(number) || number < 0) {
-      throw new Error("Statistics must be whole numbers of zero or greater.");
-    }
+  const number = Number(value);
 
-    return number;
+  if (!Number.isInteger(number) || number < 0) {
+    throw new Error("Statistics must be whole numbers of zero or greater, or X.");
   }
+
+  return number;
+}
 
   // Save the game report and its performers.
   reportForm.addEventListener("submit", async function(event) {
