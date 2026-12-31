@@ -758,7 +758,17 @@ editButton.addEventListener("click", async function() {
     entry.querySelector(".stat-blks").value = stats.blks ?? 0;
     entry.querySelector(".stat-to").value = stats.to ?? 0;
   });
-  const deleteButton = document.createElement("button");
+
+
+  if (performers.length === 0) {
+    addPerformer();
+  }
+
+  document.getElementById("cancel-edit").hidden = false;
+  message.textContent = "Editing draft: " + draft.headline;
+  reportForm.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+        const deleteButton = document.createElement("button");
 deleteButton.textContent = "Delete Draft";
 deleteButton.className = "secondary";
 
@@ -786,15 +796,6 @@ deleteButton.addEventListener("click", async function() {
 
   message.textContent = "Draft deleted successfully!";
   await loadDrafts();
-});
-
-  if (performers.length === 0) {
-    addPerformer();
-  }
-
-  document.getElementById("cancel-edit").hidden = false;
-  message.textContent = "Editing draft: " + draft.headline;
-  reportForm.scrollIntoView({ behavior: "smooth", block: "start" });
 });
       const publishButton = document.createElement("button");
       publishButton.textContent = "Publish Report";
