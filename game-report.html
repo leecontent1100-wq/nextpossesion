@@ -272,7 +272,10 @@ async function loadGameReport() {
     .join(" • ");
 
   const headline = document.createElement("h1");
-  headline.textContent = report.headline;
+
+headline.textContent = report.featured
+  ? "⭐ " + report.headline
+  : report.headline;
 
   const scorePanel = document.createElement("div");
   scorePanel.className = "score-panel";
