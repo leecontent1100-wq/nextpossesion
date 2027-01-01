@@ -239,7 +239,7 @@ async function loadGameReport() {
 
   const { data: report, error } = await supabaseClient
     .from("game_reports")
-    .select("id, sport, category, game_date, home_team, away_team, home_score, away_score, headline, recap")
+    .select("id, sport, category, game_date, home_team, away_team, home_score, away_score, headline, recap, featured")
     .eq("id", reportId)
     .eq("status", "published")
     .maybeSingle();
