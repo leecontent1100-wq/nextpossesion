@@ -230,6 +230,17 @@
             required
           >
 
+                    >
+
+          <label style="display:flex; align-items:center; gap:8px; margin:15px 0;">
+            <input
+              type="checkbox"
+              id="featured"
+              style="width:auto;"
+            >
+            ⭐ Feature this game
+          </label>
+
           <label for="recap">Game Recap</label>
           <textarea
             id="recap"
@@ -531,6 +542,7 @@ document.getElementById("cancel-edit").addEventListener("click", stopEditing);
         home_score: Number(document.getElementById("home-score").value),
         away_score: Number(document.getElementById("away-score").value),
         headline: document.getElementById("headline").value.trim(),
+        featured: document.getElementById("featured").checked,
         recap: document.getElementById("recap").value.trim(),
         status: status
       };
@@ -728,6 +740,7 @@ editButton.addEventListener("click", async function() {
   document.getElementById("home-score").value = draft.home_score;
   document.getElementById("away-score").value = draft.away_score;
   document.getElementById("headline").value = draft.headline;
+  document.getElementById("featured").checked = draft.featured || false;
   document.getElementById("recap").value = draft.recap || "";
 
   updateStatFields();
