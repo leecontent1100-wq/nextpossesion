@@ -637,17 +637,7 @@ if (performers.length > 0) {
   }
 }
 
-      if (performers.length > 0) {
-        const performerRecords = performers.map(performer => ({
-          game_report_id: savedReport.id,
-          ...performer
-        }));
-
-        const { error: performerError } = await supabaseClient
-          .from("game_report_performers")
-          .insert(performerRecords);
-
-        if (performerError) {
+  
           message.textContent =
             "The game report was saved, but its performers could not be saved. " +
             "Report ID: " + savedReport.id +
