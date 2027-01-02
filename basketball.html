@@ -67,7 +67,7 @@ nav a {
 
 .hero p { color: #cbd5e1; }
 
-main { padding: 40px 7%; }
+ { padding: 40px 7%; }
 
 .section-title {
   font-size: 24px;
@@ -191,6 +191,12 @@ footer {
 
 <main>
 
+    <h2 class="section-title">Featured Game</h2>
+
+  <div class="panel" id="featuredGame">
+    <p>No featured game selected yet.</p>
+  </div>
+
   <h2 class="section-title">Game Results</h2>
 
   <div class="filters">
@@ -308,12 +314,40 @@ function getFilteredReports() {
 function renderPage() {
   const reports = getFilteredReports();
 
+  renderFeatured(allReports);
   renderGames(reports);
   renderRecaps(reports);
   renderPerformers(reports);
 }
 
-function renderGames(reports) {
+  function renderFeatured(reports) {
+  const container = document.getElementById("featuredGame");
+  container.innerHTML = "";
+
+  const featured = reports.find(report => report.featured === true);
+
+  if (!featured) {
+    addText(container, "p", "No featured game selected yet.");
+    return;
+  }
+
+  addText(container, "div",
+    formatDate(featured.game_date),
+    "game-meta");
+
+  addText(container, "h3",
+    featured.headline ||
+    `${featured.home_team} vs. ${featured.away_team}`);
+
+  addText(container, "div",
+    `${featured.home_team} ${featured.home_score} – ${featured.away_score} ${featured.away_team}`,
+    "score");
+
+  if (featured.recap) {
+    addText(container, "p", featured.recap);
+  }
+}
+  function renderGames(reports) {
   const container = document.getElementById("games");
   container.innerHTML = "";
 
