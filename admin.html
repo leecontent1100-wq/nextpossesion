@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Manager | NextPossesion</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 30px 18px;
+  font-family: Arial, sans-serif;
+  background: #111827;
+  color: #f5f5f2;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  margin-bottom: 28px;
+}
+
+header a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+h1 { margin-bottom: 8px; }
+
+.panel {
+  background: #1f2937;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  font-size: 16px;
+  background: white;
+  color: #111827;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button {
+  padding: 12px 17px;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px 5px 0 0;
+}
+
+button.secondary { background: #475569; }
+button.danger { background: #b91c1c; }
+button:disabled { opacity: .55; cursor: wait; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.player {
+  background: #263449;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.report {
+  padding: 16px 0;
+  border-bottom: 1px solid #475569;
+}
+
+.muted { color: #aab6c8; }
+#app { display: none; }
+
+@media(max-width: 600px) {
+  .grid, .player-grid { grid-template-columns: 1fr 1fr; }
+  .panel { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>NEXT<span style="color:#60a5fa">POSSESION</span></h1>
+  <p class="muted">Game Manager</p>
+  <a href="index.html">← Back to website</a>
+</header>
+
+<section class="panel" id="loginPanel">
+  <h2>Admin Sign In</h2>
+  <label>Email</label>
+  <input id="email" type="email" autocomplete="username">
+
+  <label>Password</label>
+  <input id="password" type="password" autocomplete="current-password">
+
+  <button id="loginButton" onclick="login()">Sign In</button>
+  <p id="loginMessage" class="muted"></p>
+</section>
+
+<main id="app">
+  <div class="panel">
+    <div class="grid">
+      <div>
+        <h2>Game Reports</h2>
+        <p class="muted">Create and manage your reports.</p>
+      </div>
+      <div style="text-align:right">
+        <button class="secondary" onclick="signOut()">Sign Out</button>
+      </div>
+    </div>
+    <button onclick="newReport()">+ New Game Report</button>
+  </div>
+
+  <section class="panel" id="editor" style="display:none">
+    <h2 id="editorTitle">New Game Report</h2>
+
+    <label>Sport</label>
+    <select id="sport">
+      <option value="Basketball">Basketball</option>
+      <option value="Football">Football</option>
+      <option value="Baseball">Baseball</option>
+      <option value="Softball">Softball</option>
+      <option value="Soccer">Soccer</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label>Category</label>
+    <select id="category">
+      <option value="boys">Boys</option>
+      <option value="girls">Girls</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label>Game Date</label>
+    <input id="gameDate" type="date">
+
+    <div class="grid">
+      <div>
+        <label>Home Team</label>
+        <input id="homeTeam" placeholder="Home team">
+      </div>
+      <div>
+        <label>Home Score</label>
+        <input id="homeScore" type="number" min="0">
+      </div>
+      <div>
+        <label>Away Team</label>
+        <input id="awayTeam" placeholder="Away team">
+      </div>
+      <div>
+        <label>Away Score</label>
+        <input id="awayScore" type="number" min="0">
+      </div>
+    </div>
+
+    <label>Headline</label>
+    <input id="headline" placeholder="Example: Jenison edges Cedar Springs">
+
+    <h3 style="margin-top:25px">Player Statistics</h3>
+    <p class="muted">Add the standout performers from this game.</p>
+
+    <div id="players"></div>
+    <button class="secondary" onclick="addPlayer()">+ Add Player</button>
+
+    <label>Game Recap</label>
+    <textarea id="recap" placeholder="Write your game recap here..."></textarea>
+
+    <div style="margin-top:20px">
+      <button id="saveDraftButton" onclick="saveReport('draft')">Save Draft</button>
+      <button id="publishButton" onclick="saveReport('published')">Publish Report</button>
+      <button class="secondary" onclick="closeEditor()">Cancel</button>
+    </div>
+    <p id="saveMessage" class="muted"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Saved Reports</h2>
+    <div id="reports">Loading reports...</div>
+  </section>
+</main>
+</div>
+
+<script>
+let editingId = null;
+
+const fields = [
+  ["PTS", "pts"],
+  ["REBS", "rebs"],
+  ["ASTS", "asts"],
+  ["STL", "stl"],
+  ["BLKS", "blks"],
+  ["TO", "to"]
+];
+
+function message(id, text) {
+  document.getElementById(id).textContent = text;
+}
+
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const button = document.getElementById("loginButton");
+
+  if (!email || !password) {
+    message("loginMessage", "Enter your email and password.");
+    return;
+  }
+
+  button.disabled = true;
+  message("loginMessage", "Signing in...");
+
+  try {
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email, password
+    });
+
+    if (error) throw error;
+
+    await checkAdmin();
+  } catch (error) {
+    message("loginMessage", error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function checkAdmin() {
+  const { data: { user }, error } =
+    await supabaseClient.auth.getUser();
+
+  if (error || !user) {
+    message("loginMessage", "Please sign in again.");
+    return;
+  }
+
+  // Confirm admin access through the existing database function.
+  const { data, error: adminError } =
+    await supabaseClient.rpc("is_admin");
+
+  if (adminError || data !== true) {
+    message("loginMessage", "This account does not have admin access.");
+    await supabaseClient.auth.signOut();
+    return;
+  }
+
+  document.getElementById("loginPanel").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  await loadReports();
+}
+
+async function signOut() {
+  await supabaseClient.auth.signOut();
+  location.reload();
+}
+
+function newReport() {
+  editingId = null;
+  document.getElementById("editorTitle").textContent = "New Game Report";
+  document.getElementById("editor").style.display = "block";
+
+  [
+    "gameDate", "homeTeam", "homeScore", "awayTeam",
+    "awayScore", "headline", "recap"
+  ].forEach(id => document.getElementById(id).value = "");
+
+  document.getElementById("sport").value = "Basketball";
+  document.getElementById("category").value = "boys";
+  document.getElementById("players").innerHTML = "";
+  message("saveMessage", "");
+  addPlayer();
+}
+
+function closeEditor() {
+  document.getElementById("editor").style.display = "none";
+}
+
+function addPlayer(player = {}) {
+  const container = document.getElementById("players");
+  const card = document.createElement("div");
+  card.className = "player";
+
+  const nameLabel = document.createElement("label");
+  nameLabel.textContent = "Player Name";
+  const name = document.createElement("input");
+  name.placeholder = "Player name";
+  name.className = "player-name";
+  name.value = player.name || "";
+  card.append(nameLabel, name);
+
+  const teamLabel = document.createElement("label");
+  teamLabel.textContent = "Team";
+  const team = document.createElement("input");
+  team.placeholder = "Team name";
+  team.className = "player-team";
+  team.value = player.team || "";
+  card.append(teamLabel, team);
+
+  const grid = document.createElement("div");
+  grid.className = "player-grid";
+
+  fields.forEach(([label, key]) => {
+    const wrapper = document.createElement("div");
+    const fieldLabel = document.createElement("label");
+    fieldLabel.textContent = label;
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.className = "stat-" + key;
+    input.value = player[key] ?? 0;
+    wrapper.append(fieldLabel, input);
+    grid.append(wrapper);
+  });
+
+  card.append(grid);
+
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "danger";
+  remove.textContent = "Remove Player";
+  remove.onclick = () => card.remove();
+  card.append(remove);
+
+  container.append(card);
+}
+
+function getPlayers() {
+  return [...document.querySelectorAll(".player")].map(card => {
+    const player = {
+      name: card.querySelector(".player-name").value.trim(),
+      team: card.querySelector(".player-team").value.trim()
+    };
+
+    fields.forEach(([, key]) => {
+      player[key] = Number(card.querySelector(".stat-" + key).value || 0);
+    });
+
+    return player;
+  }).filter(player => player.name);
+}
+
+async function saveReport(status) {
+  const homeTeam = document.getElementById("homeTeam").value.trim();
+  const awayTeam = document.getElementById("awayTeam").value.trim();
+  const homeScore = document.getElementById("homeScore").value;
+  const awayScore = document.getElementById("awayScore").value;
+  const gameDate = document.getElementById("gameDate").value;
+
+  if (!homeTeam || !awayTeam || homeScore === "" ||
+      awayScore === "" || !gameDate) {
+    message("saveMessage", "Please enter both teams, both scores, and the game date.");
+    return;
+  }
+
+  const report = {
+    sport: document.getElementById("sport").value.toLowerCase(),
+    category: document.getElementById("category").value,
+    game_date: gameDate,
+    home_team: homeTeam,
+    home_score: Number(homeScore),
+    away_team: awayTeam,
+    away_score: Number(awayScore),
+    headline: document.getElementById("headline").value.trim(),
+    recap: document.getElementById("recap").value.trim(),
+    player_stats: getPlayers(),
+    status
+  };
+
+  const button = document.getElementById(
+    status === "draft" ? "saveDraftButton" : "publishButton"
+  );
+
+  button.disabled = true;
+  message("saveMessage", "Saving...");
+
+  try {
+    let result;
+
+    if (editingId) {
+      result = await supabaseClient
+        .from("game_reports")
+        .update(report)
+        .eq("id", editingId);
+    } else {
+      result = await supabaseClient
+        .from("game_reports")
+        .insert(report);
+    }
+
+    if (result.error) throw result.error;
+
+    message("saveMessage",
+      status === "draft" ? "Draft saved!" : "Report published!");
+
+    editingId = null;
+    closeEditor();
+    await loadReports();
+  } catch (error) {
+    message("saveMessage", "Save failed: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function loadReports() {
+  const container = document.getElementById("reports");
+  container.textContent = "Loading reports...";
+
+  const { data, error } = await supabaseClient
+    .from("game_reports")
+    .select("*")
+    .order("game_date", { ascending: false });
+
+  if (error) {
+    container.textContent = "Could not load reports: " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!data.length) {
+    container.textContent = "No game reports yet.";
+    return;
+  }
+
+  data.forEach(report => {
+    const card = document.createElement("div");
+    card.className = "report";
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      `${report.home_team} ${report.home_score} – ${report.away_score} ${report.away_team}`;
+
+    const details = document.createElement("p");
+    details.className = "muted";
+    details.textContent =
+      `${report.sport} · ${report.category} · ${report.game_date} · ${report.status}`;
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.onclick = () => editReport(report);
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.className = "danger";
+    remove.onclick = () => deleteReport(report.id);
+
+    card.append(heading, details, edit, remove);
+    container.append(card);
+  });
+}
+
+function editReport(report) {
+  editingId = report.id;
+  document.getElementById("editorTitle").textContent = "Edit Game Report";
+
+  const values = {
+    sport: report.sport,
+    category: report.category,
+    gameDate: report.game_date,
+    homeTeam: report.home_team,
+    homeScore: report.home_score,
+    awayTeam: report.away_team,
+    awayScore: report.away_score,
+    headline: report.headline || "",
+    recap: report.recap || ""
+  };
+
+  Object.entries(values).forEach(([id, value]) => {
+    document.getElementById(id).value = value ?? "";
+  });
+
+  document.getElementById("players").innerHTML = "";
+  (report.player_stats || []).forEach(player => addPlayer(player));
+
+  document.getElementById("editor").style.display = "block";
+  message("saveMessage", "");
+  document.getElementById("editor").scrollIntoView({ behavior: "smooth" });
+}
+
+async function deleteReport(id) {
+  if (!confirm("Permanently delete this game report?")) return;
+
+  const { error } = await supabaseClient
+    .from("game_reports")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Delete failed: " + error.message);
+    return;
+  }
+
+  await loadReports();
+}
+
+async function start() {
+  const { data: { session } } =
+    await supabaseClient.auth.getSession();
+
+  if (session) await checkAdmin();
+}
+
+start();
+</script>
+</body>
+</html>
