@@ -252,6 +252,59 @@ function filterGames(type, button) {
   }
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+async function loadGameResults() {
+  const resultsMessage = document.getElementById("results-message");
 
+  const { data: reports, error } = await supabaseClient
+    .from("game_reports")
+    .select("id, category, game_date, home_team, away_team, home_score, away_score, headline, featured")
+    .eq("sport", "basketball")
+    .eq("status", "published")
+    .order("game_date", { ascending: false });
+
+  if (error) {
+    resultsMessage.textContent = "Could not load game results.";
+    console.error(error);
+    return;
+  }
+
+  resultsMessage.innerHTML = "";
+
+  if (!reports || reports.length === 0) {
+    resultsMessage.textContent = "No game results yet. Check back soon!";
+    return;
+  }
+
+  reports.forEach(report => {
+    const game = document.createElement("div");
+    game.className = "game-result";
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      (report.featured ? "⭐ " : "") +
+      report.home_team + " " + report.home_score +
+      " – " + report.away_score + " " + report.away_team;
+
+    const details = document.createElement("p");
+    details.textContent = report.category + " · " + report.game_date;
+
+    game.append(heading, details);
+
+    if (report.featured) {
+      const link = document.createElement("a");
+      link.href = "game-report.html?id=" + encodeURIComponent(report.id);
+      link.textContent = "Read Game Report";
+      game.appendChild(link);
+    }
+
+    resultsMessage.appendChild(game);
+  });
+}
+
+loadGameResults();
+</script>
 </body>
 </html>
