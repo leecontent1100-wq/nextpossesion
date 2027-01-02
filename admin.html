@@ -352,7 +352,7 @@ function addPlayer(player = {}) {
     input.type = "number";
     input.min = "0";
     input.className = "stat-" + key;
-    input.value = player[key] ?? 0;
+    input.value = player[key] ?? "";
     wrapper.append(fieldLabel, input);
     grid.append(wrapper);
   });
@@ -377,7 +377,8 @@ function getPlayers() {
     };
 
     fields.forEach(([, key]) => {
-      player[key] = Number(card.querySelector(".stat-" + key).value || 0);
+      const value = card.querySelector(".stat-" + key).value;
+player[key] = value === "" ? null : Number(value);
     });
 
     return player;
