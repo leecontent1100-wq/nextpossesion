@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Basketball | NextPossesion</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
 <style>
 :root {
   --navy: #111827;
@@ -35,11 +38,7 @@ header {
   gap: 16px;
 }
 
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-}
-
+.logo { font-size: 23px; font-weight: 800; }
 .logo span { color: #60a5fa; }
 
 nav a {
@@ -108,6 +107,34 @@ main { padding: 40px 7%; }
 
 .panel p { color: var(--muted); }
 
+.game-card {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.game-card:last-child { border-bottom: none; }
+
+.game-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.score {
+  font-size: 21px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.recap-card {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.recap-card:last-child { border-bottom: none; }
+
+.recap-card h3 { margin-bottom: 8px; }
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -173,13 +200,13 @@ footer {
   </div>
 
   <div class="panel" id="games">
-    <p>Game results will appear here as coverage is added.</p>
+    <p>Loading game results...</p>
   </div>
 
   <h2 class="section-title">Game Recaps</h2>
 
-  <div class="panel">
-    <p>Read about the biggest games and performances across West Michigan.</p>
+  <div class="panel" id="recaps">
+    <p>Loading game recaps...</p>
   </div>
 
   <h2 class="section-title">Top Performers</h2>
@@ -198,9 +225,9 @@ footer {
           <th>TO</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="performers">
         <tr>
-          <td colspan="8">Player statistics will appear here as coverage is added.</td>
+          <td colspan="8">Loading player statistics...</td>
         </tr>
       </tbody>
     </table>
@@ -213,23 +240,178 @@ footer {
 </footer>
 
 <script>
+let allReports = [];
+let currentFilter = "all";
+
+function formatDate(date) {
+  if (!date) return "";
+
+  return new Date(date + "T00:00:00").toLocaleDateString(
+    "en-US",
+    { month: "long", day: "numeric", year: "numeric" }
+  );
+}
+
+function addText(parent, tag, text, className = "") {
+  const element = document.createElement(tag);
+  element.textContent = text || "";
+  if (className) element.className = className;
+  parent.appendChild(element);
+  return element;
+}
+
+async function loadGames() {
+  const { data, error } = await supabaseClient
+    .from("game_reports")
+    .select("*")
+    .eq("sport", "basketball")
+    .eq("status", "published")
+    .order("game_date", { ascending: false });
+
+  if (error) {
+    document.getElementById("games").textContent =
+      "Unable to load game results. Please try again later.";
+
+    document.getElementById("recaps").textContent =
+      "Unable to load game recaps.";
+
+    document.getElementById("performers").innerHTML =
+      "<tr><td colspan='8'>Unable to load player statistics.</td></tr>";
+
+    console.error(error);
+    return;
+  }
+
+  allReports = data || [];
+  renderPage();
+}
+
 function filterGames(type, button) {
+  currentFilter = type;
+
   document.querySelectorAll(".filters button").forEach(btn => {
     btn.classList.remove("active");
   });
 
   button.classList.add("active");
-
-  const games = document.getElementById("games");
-
-  if (type === "all") {
-    games.innerHTML = "<p>Game results will appear here as coverage is added.</p>";
-  } else if (type === "boys") {
-    games.innerHTML = "<p>Boys basketball results will appear here as coverage is added.</p>";
-  } else {
-    games.innerHTML = "<p>Girls basketball results will appear here as coverage is added.</p>";
-  }
+  renderPage();
 }
+
+function getFilteredReports() {
+  if (currentFilter === "all") return allReports;
+
+  return allReports.filter(report =>
+    report.category === currentFilter
+  );
+}
+
+function renderPage() {
+  const reports = getFilteredReports();
+
+  renderGames(reports);
+  renderRecaps(reports);
+  renderPerformers(reports);
+}
+
+function renderGames(reports) {
+  const container = document.getElementById("games");
+  container.innerHTML = "";
+
+  if (!reports.length) {
+    addText(container, "p",
+      "No published games available for this selection.");
+    return;
+  }
+
+  reports.forEach(report => {
+    const card = document.createElement("div");
+    card.className = "game-card";
+
+    addText(card, "div",
+      `${report.category} basketball · ${formatDate(report.game_date)}`,
+      "game-meta");
+
+    if (report.headline) {
+      addText(card, "h3", report.headline);
+    }
+
+    addText(card, "div",
+      `${report.home_team} ${report.home_score} – ${report.away_score} ${report.away_team}`,
+      "score");
+
+    container.appendChild(card);
+  });
+}
+
+function renderRecaps(reports) {
+  const container = document.getElementById("recaps");
+  container.innerHTML = "";
+
+  const withRecaps = reports.filter(report =>
+    report.recap && report.recap.trim()
+  );
+
+  if (!withRecaps.length) {
+    addText(container, "p", "No game recaps available yet.");
+    return;
+  }
+
+  withRecaps.forEach(report => {
+    const card = document.createElement("div");
+    card.className = "recap-card";
+
+    addText(card, "div",
+      formatDate(report.game_date),
+      "game-meta");
+
+    addText(card, "h3",
+      report.headline ||
+      `${report.home_team} vs. ${report.away_team}`);
+
+    addText(card, "p", report.recap);
+
+    container.appendChild(card);
+  });
+}
+
+function renderPerformers(reports) {
+  const body = document.getElementById("performers");
+  body.innerHTML = "";
+
+  const players = reports.flatMap(report =>
+    (Array.isArray(report.player_stats) ? report.player_stats : [])
+      .filter(player => player.name)
+      .map(player => player)
+  );
+
+  if (!players.length) {
+    const row = body.insertRow();
+    const cell = row.insertCell();
+    cell.colSpan = 8;
+    cell.textContent = "No player statistics available yet.";
+    return;
+  }
+
+  players.forEach(player => {
+    const row = body.insertRow();
+
+    [
+      player.name,
+      player.team,
+      player.pts,
+      player.rebs,
+      player.asts,
+      player.stl,
+      player.blks,
+      player.to
+    ].forEach(value => {
+      const cell = row.insertCell();
+      cell.textContent = value ?? "—";
+    });
+  });
+}
+
+loadGames();
 </script>
 
 </body>
