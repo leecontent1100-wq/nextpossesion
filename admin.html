@@ -218,7 +218,14 @@ button:disabled { opacity: .55; cursor: wait; }
 </main>
 </div>
 
-<script>
+  <div class="feature-toggle">
+  <input id="featured" type="checkbox">
+  <label for="featured">
+    Highlight this game as the Featured Game
+  </label>
+  </div>
+
+  <script>
 let editingId = null;
 
 const fields = [
@@ -303,6 +310,7 @@ function newReport() {
 
   document.getElementById("sport").value = "Basketball";
   document.getElementById("category").value = "boys";
+  document.getElementById("featured").checked = false;
   document.getElementById("players").innerHTML = "";
   message("saveMessage", "");
   addPlayer();
@@ -398,6 +406,7 @@ async function saveReport(status) {
     away_team: awayTeam,
     away_score: Number(awayScore),
     headline: document.getElementById("headline").value.trim(),
+    featured: document.getElementById("featured").checked,
     recap: document.getElementById("recap").value.trim(),
     player_stats: getPlayers(),
     status
@@ -506,6 +515,9 @@ function editReport(report) {
   Object.entries(values).forEach(([id, value]) => {
     document.getElementById(id).value = value ?? "";
   });
+
+  document.getElementById("featured").checked =
+  report.featured === true;
 
   document.getElementById("players").innerHTML = "";
   (report.player_stats || []).forEach(player => addPlayer(player));
